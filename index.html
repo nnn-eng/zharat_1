@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>1-сынып | Жаратылыстану әлемі | AI кеңесші</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #c3e3d4;
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Poppins', cursive, sans-serif;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Басты мәзір */
+        .header {
+            background: #fff7e5;
+            border-radius: 70px;
+            padding: 20px 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 0 #cd9f4a;
+            border: 2px solid #ffdb8e;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            color: #2a6b4e;
+            background: #fff0cf;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 90px;
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #b45f1b;
+        }
+
+        .ai-badge {
+            background: #e2f0e9;
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            display: inline-block;
+            color: #1f543d;
+            margin-top: 12px;
+        }
+
+        /* тапсырма карталары */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: #fffff5;
+            border-radius: 65px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+            border: 3px solid #fcdf8c;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card-title {
+            background: #6fbc97;
+            padding: 20px 18px;
+            font-size: 1.9rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 5px solid #ffbc5e;
+        }
+
+        .card-title span:first-child {
+            font-size: 2.6rem;
+        }
+
+        .card-body {
+            padding: 24px 22px;
+        }
+
+        .question {
+            background: #fef3dd;
+            border-radius: 55px;
+            padding: 18px 18px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c4b32;
+            margin: 12px 0;
+            text-align: center;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: #e9f2e6;
+            border: 3px solid #95b88f;
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #2d6230;
+            box-shadow: 0 5px 0 #b9cfad;
+            transition: 0.05s linear;
+        }
+
+        .option-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b9cfad;
+        }
+
+        .feedback {
+            background: #fffae9;
+            border-radius: 50px;
+            padding: 16px 20px;
+            font-size: 1.1rem;
+            border-left: 12px solid #ffae5a;
+            margin: 15px 0;
+        }
+
+        .experiment-box {
+            background: #e5f2e5;
+            border-radius: 50px;
+            padding: 16px;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-top: 12px;
+        }
+
+        .experiment-box button {
+            background: #ffcf7c;
+            border: none;
+            font-size: 1.1rem;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        .slider {
+            width: 100%;
+            height: 12px;
+            border-radius: 20px;
+            accent-color: #519b3e;
+            margin: 12px 0;
+        }
+
+        .mag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .mag-item {
+            background: #dbcba0;
+            border-radius: 60px;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #9e874d;
+            transition: 0.05s;
+        }
+
+        .mag-item:active {
+            transform: translateY(2px);
+        }
+
+        footer {
+            background: #fff0ce;
+            border-radius: 50px;
+            text-align: center;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 700px) {
+            .header h1 { font-size: 2rem; }
+            .question { font-size: 1.2rem; }
+            .option-btn { font-size: 1rem; padding: 8px 16px;}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🌍 Жаратылыстану зертханасы 🌿</h1>
+        <p>1-сынып оқушыларына арналған ғылыми сауаттылық</p>
+        <div class="ai-badge">✨ Жасанды интеллект кеңесшісі сізге көмектеседі ✨</div>
+    </div>
+
+    <div class="grid">
+        <!-- 1-тапсырма: Өсімдік бөліктері -->
+        <div class="card">
+            <div class="card-title">
+                <span>🌸🌿</span> Өсімдік бөліктері
+            </div>
+            <div class="card-body">
+                <div class="question">🤔 Қай бөлік өсімдікті жерге бекітіп, суды сіңіреді?</div>
+                <div class="options" id="plant-options">
+                    <div class="option-btn" data-part="тамыр">🌿 Тамыр</div>
+                    <div class="option-btn" data-part="сабақ">🌱 Сабақ</div>
+                    <div class="option-btn" data-part="жапырақ">🍃 Жапырақ</div>
+                </div>
+                <div id="plant-feedback" class="feedback">
+                    Жасанды интеллект кеңесшісі: Жауабыңызды күтіп тұрмын.
+                </div>
+                <div class="experiment-box">
+                    💡 Зерттеу тапсырмасы: Тұқымды дымқыл мақтаға салып, тамырдың өсуін бақыла.
+                    <button id="seed-info">🌰 Тұқым туралы ақпарат</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2-тапсырма: Жануарлар мен өсімдіктерді салыстыру -->
+        <div class="card">
+            <div class="card-title">
+                <span>🐕 🌻</span> Жануар vs Өсімдік
+            </div>
+            <div class="card-body">
+                <div class="question">🐾 Қай қасиет тек жануарларға тән?</div>
+                <div class="options" id="compare-options">
+                    <div class="option-btn" data-trait="өседі">📈 Өседі</div>
+                    <div class="option-btn" data-trait="қоректенеді">🍎 Қоректенеді</div>
+                    <div class="option-btn" data-trait="қозғалады">🦘 Орын ауыстырады</div>
+                </div>
+                <div id="compare-feedback" class="feedback">
+                    Жасанды интеллект кеңесшісі: Таңдауыңызды күтемін.
+                </div>
+                <div class="experiment-box">
+                    🔍 Салыстыру зерттеуі: Қоян мен қайың ағашын салыстыр.
+                    <button id="compare-info">📖 Түсіндіру</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3-тапсырма: Магнит қасиеті -->
+        <div class="card">
+            <div class="card-title">
+                <span>🧲</span> Магнит сырлары
+            </div>
+            <div class="card-body">
+                <div class="question">🧲 Магнитке қандай заттар тартылады? Заттарды басыңыз.</div>
+                <div class="mag-group" id="magnet-items">
+                    <div class="mag-item" data-material="темір қасық">🥄 Темір қасық</div>
+                    <div class="mag-item" data-material="алюминий қақпақ">🥫 Алюминий қақпақ</div>
+                    <div class="mag-item" data-material="пластмасса қалам">✏️ Пластмасса</div>
+                    <div class="mag-item" data-material="ағаш блок">🪵 Ағаш блок</div>
+                </div>
+                <div id="magnet-feedback" class="feedback">
+                    Жасанды интеллект кеңесшісі: Затты таңдаңыз, мен нәтижені түсіндіремін.
+                </div>
+                <div class="experiment-box">
+                    📜 Қызықты тарих: «Магнус тасы» аңызы.
+                    <button id="magnet-legend">🧲 Аңызды оқу</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4-тапсырма: Жарық көздері -->
+        <div class="card">
+            <div class="card-title">
+                <span>☀️💡</span> Табиғи жарық көзі
+            </div>
+            <div class="card-body">
+                <div class="question">Қайсысы табиғи жарық көзі?</div>
+                <div class="options" id="light-options">
+                    <div class="option-btn" data-light="күн">☀️ Күн</div>
+                    <div class="option-btn" data-light="шам">💡 Шам</div>
+                    <div class="option-btn" data-light="ай">🌙 Ай</div>
+                </div>
+                <div id="light-feedback" class="feedback">
+                    Жасанды интеллект кеңесшісі: Дұрыс жауапты таңдаңыз.
+                </div>
+                <div class="experiment-box">
+                    🔆 Жарық деңгейі (көлеңке тәжірибесі):
+                    <input type="range" id="light-intensity" min="0" max="100" value="70" class="slider">
+                    <div id="shadow-text" style="margin-top:8px;">💡 Жарық 70% - көлеңке анық</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-тапсырма: Қозғалыс траекториясы -->
+        <div class="card">
+            <div class="card-title">
+                <span>🚴‍♂️✈️</span> Қозғалыс траекториясы
+            </div>
+            <div class="card-body">
+                <div class="question">Доп домалағанда қандай із қалады?</div>
+                <div class="options" id="track-options">
+                    <div class="option-btn" data-track="түзу">➡️ Түзу сызық</div>
+                    <div class="option-btn" data-track="қисық">🌀 Қисық (доға)</div>
+                    <div class="option-btn" data-track="сынық">📐 Сынық сызық</div>
+                </div>
+                <div id="track-feedback" class="feedback">
+                    Жасанды интеллект кеңесшісі: Сіздің болжамыңыз қандай?
+                </div>
+                <div class="experiment-box">
+                    🖍️ Үйден мектепке дейінгі жолды ойша сызыңыз.
+                    <button id="road-desc">🚸 Қандай сызық?</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6-тапсырма: Электр энергиясы -->
+        <div class="card">
+            <div class="card-title">
+                <span>⚡🔋</span> Электр көмекші
+            </div>
+            <div class="card-body">
+                <div class="question">Қайсысы электр энергиясымен жұмыс істейді?</div>
+                <div class="options" id="electric-options">
+                    <div class="option-btn" data-electric="теледидар">📺 Теледидар</div>
+                    <div class="option-btn" data-electric="велосипед">🚲 Велосипед</div>
+                    <div class="option-btn" data-electric="ойыншық">🔋 Батареялы ойыншық</div>
+                </div>
+                <div id="electric-feedback" class="feedback">
+                    Жасанды интеллект кеңесшісі: Қай құрал тоқпен жұмыс істейді?
+                </div>
+                <div class="experiment-box">
+                    🔋 Батарея туралы кеңес: «+» және «-» полюстерін дұрыс сал.
+                    <button id="battery-tip">🧸 Батарея ережесі</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        🌟 Жасанды интеллект кеңесшісі сіздің әр жауабыңызды талдап, ғылыми түсініктеме береді. Зерттеңіз, бақылаңыз, қорытынды жасаңыз! 🌟
+    </footer>
+</div>
+
+<script>
+    // ---- 1. Өсімдік бөліктері -----
+    const plantBtns = document.querySelectorAll('[data-part]');
+    const plantFeedback = document.getElementById('plant-feedback');
+    const seedBtn = document.getElementById('seed-info');
+
+    function plantAnswer(part) {
+        if(part === 'тамыр') {
+            plantFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: ✅ Дұрыс! Тамыр өсімдікті жерге бекітеді және суды сіңіреді. Бұл өсімдіктің ең маңызды бөлігі. 🌿';
+        } else if(part === 'сабақ') {
+            plantFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Сабақ қоректі заттарды тасымалдайды, бірақ суды тамыр сіңіреді. Қайталап көріңіз! Тамыр дұрыс жауап.';
+        } else if(part === 'жапырақ') {
+            plantFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Жапырақта фотосинтез жүреді, бірақ суды тамыр сіңіреді. Дұрыс жауап - тамыр. 📘';
+        }
+    }
+    plantBtns.forEach(btn => {
+        btn.addEventListener('click', () => plantAnswer(btn.getAttribute('data-part')));
+    });
+    seedBtn.addEventListener('click', () => {
+        plantFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Тұқым су болғанда ісініп, алдымен тамыр өсіп шығады. Тамыр өсімдікті қоректендіреді. Тамаша бақылау! 🌱';
+    });
+
+    // ---- 2. Салыстыру ----
+    const compareBtns = document.querySelectorAll('[data-trait]');
+    const compareFeedback = document.getElementById('compare-feedback');
+    const compareInfo = document.getElementById('compare-info');
+
+    function compareAnswer(trait) {
+        if(trait === 'қозғалады') {
+            compareFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: ✅ Дұрыс! Жануарлар өздігінен орын ауыстыра алады. Өсімдіктер өседі, бірақ орнынан қозғалмайды. Тамаша! 🐇';
+        } else if(trait === 'өседі') {
+            compareFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Өсу - барлық тірі ағзаға ортақ қасиет. Айырмашылық - қозғалу. "Орын ауыстырады" деген дұрыс жауап.';
+        } else if(trait === 'қоректенеді') {
+            compareFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Қоректену де ортақ. Жануарлардың ерекшелігі - қозғалу қабілеті.';
+        }
+    }
+    compareBtns.forEach(btn => {
+        btn.addEventListener('click', () => compareAnswer(btn.getAttribute('data-trait')));
+    });
+    compareInfo.addEventListener('click', () => {
+        compareFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Жануарлар тыныс алады, қоректенеді, өседі, көбейеді ЖӘНЕ қозғалады. Өсімдіктер де тыныс алады, өседі, бірақ орнынан қозғалмайды.';
+    });
+
+    // ---- 3. Магнит ----
+    const magItems = document.querySelectorAll('.mag-item');
+    const magnetFeedback = document.getElementById('magnet-feedback');
+    const legendBtn = document.getElementById('magnet-legend');
+
+    function magnetTest(material) {
+        if(material === 'темір қасық') {
+            magnetFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: 🧲 Дұрыс! Темір қасық магнитке тартылады. Магнит тек темір, болат, никель сияқты металдарды тартады.';
+        } else if(material === 'алюминий қақпақ') {
+            magnetFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Алюминий магнитке тартылмайды. Магнит темірді ғана тартады. Бұл - ғылыми факт.';
+        } else if(material === 'пластмасса қалам') {
+            magnetFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Пластмасса құрамында темір жоқ, сондықтан тартылмайды.';
+        } else if(material === 'ағаш блок') {
+            magnetFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Ағаш магниттік қасиет көрсетпейді. Тек темірлі заттар ғана тартылады.';
+        }
+    }
+    magItems.forEach(item => {
+        item.addEventListener('click', () => magnetTest(item.getAttribute('data-material')));
+    });
+    legendBtn.addEventListener('click', () => {
+        magnetFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Ежелгі аңыз бойынша, Магнус есімді шопан таяғының темір ұшы тасқа тартылғанын байқаған. Сол тас «магнит» деп аталған. 🧲📜';
+    });
+
+    // ---- 4. Жарық көздері ----
+    const lightBtns = document.querySelectorAll('[data-light]');
+    const lightFeedback = document.getElementById('light-feedback');
+    const intensitySlider = document.getElementById('light-intensity');
+    const shadowDiv = document.getElementById('shadow-text');
+
+    function lightAnswer(type) {
+        if(type === 'күн') {
+            lightFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: ☀️ Дұрыс! Күн - басты табиғи жарық көзі. Ол жылу мен жарық береді.';
+        } else if(type === 'шам') {
+            lightFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Шам - жасанды жарық көзі. Табиғи жарық көзі - Күн.';
+        } else if(type === 'ай') {
+            lightFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Ай өз жарығын шығармайды, Күн сәулесін шағылыстырады. Сондықтан жарық көзі емес.';
+        }
+    }
+    lightBtns.forEach(btn => {
+        btn.addEventListener('click', () => lightAnswer(btn.getAttribute('data-light')));
+    });
+    intensitySlider.addEventListener('input', (e) => {
+        let val = e.target.value;
+        let text = '';
+        if(val < 20) text = 'Өте әлсіз жарық, көлеңке жоқ дерлік';
+        else if(val < 50) text = 'Жарық орташа, көлеңке бұлыңғыр';
+        else if(val < 80) text = 'Жарық жақсы, көлеңке анық';
+        else text = 'Қатты жарық, көлеңке қараңғы';
+        shadowDiv.innerHTML = `💡 Жарық деңгейі ${val}% — ${text}. Көлеңкемен тәжірибе жасаңыз!`;
+    });
+
+    // ---- 5. Қозғалыс траекториясы ----
+    const trackBtns = document.querySelectorAll('[data-track]');
+    const trackFeedback = document.getElementById('track-feedback');
+    const roadBtn = document.getElementById('road-desc');
+
+    function trackAnswer(track) {
+        if(track === 'қисық') {
+            trackFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: ✅ Дұрыс! Доп домалағанда қисық (доға) із қалдырады. Көбелек те қисық ұшады.';
+        } else if(track === 'түзу') {
+            trackFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Түзу сызық - велосипедтің тегіс жолдағы ізі. Бірақ доп домалағанда әдетте қисық сызық пайда болады.';
+        } else if(track === 'сынық') {
+            trackFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Сынық сызық бұрылыстардан тұрады. Мысалы, құмырсқаның жүрген жолы. Ал доптың траекториясы - қисық.';
+        }
+    }
+    trackBtns.forEach(btn => {
+        btn.addEventListener('click', () => trackAnswer(btn.getAttribute('data-track')));
+    });
+    roadBtn.addEventListener('click', () => {
+        trackFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Үйден мектепке дейінгі жол бұрылыстардан тұрады, сондықтан ол сынық немесе қисық сызық болады.';
+    });
+
+    // ---- 6. Электр ----
+    const electricBtns = document.querySelectorAll('[data-electric]');
+    const electricFeedback = document.getElementById('electric-feedback');
+    const batteryBtn = document.getElementById('battery-tip');
+
+    function electricAnswer(device) {
+        if(device === 'теледидар') {
+            electricFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: 📺 Дұрыс! Теледидар розеткадан электр энергиясын алады.';
+        } else if(device === 'велосипед') {
+            electricFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Велосипед адам күшімен қозғалады, электр қажет емес. Теледидар немесе батареялы ойыншық дұрыс.';
+        } else if(device === 'ойыншық') {
+            electricFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: 🔋 Дұрыс! Батареялы ойыншық электр энергиясын батареядан алады.';
+        }
+    }
+    electricBtns.forEach(btn => {
+        btn.addEventListener('click', () => electricAnswer(btn.getAttribute('data-electric')));
+    });
+    batteryBtn.addEventListener('click', () => {
+        electricFeedback.innerHTML = 'Жасанды интеллект кеңесшісі: Батареяның «+» және «-» белгілері бар. Оларды дұрыс орналастырсаң, ойыншық жүреді. Қауіпсіздік ережесі: батареяны ауызға салма!';
+    });
+</script>
+</body>
+</html>
